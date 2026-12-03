@@ -1,36 +1,11 @@
-# Execution Results / Manual Test Table
+# Manual Test Table
 
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
+Manual test cases executed to verify the CLI behavior, filtering criteria, Excel export, and automated test suite of **Student Expense Analyzer (`team-c-project`)**.
 
-## How to run
-
-```bash
-python -m src.main --input <your input file> --config config.yaml
-python -m pytest
-```
-
-## Manual test table
-
-| # | Case | Command / input | Expected | What actually happened | Pass? |
-|---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | \<your own case\> | | | | ☐ |
-
-## Automated tests
-
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
-
-## Known limitations
-
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+| Test ID | Feature / Scenario | Command Run | Expected Result | Actual Result | Tester | Date | Status |
+|---|---|---|---|---|---|---|---|
+| MT-01 | Default CLI run on sample CSV | `python -m src.main` | Reads `data/expenses.csv`, prints 15 over-budget rows and category summary tables in Rich format, and exports `over_budget.xlsx`. | Displayed both formatted Rich tables in terminal and created `over_budget.xlsx` with `Over_Budget_Items` and `Category_Summary` sheets. | `@yugesh153` | 2026-12-03 | PASS |
+| MT-02 | Filter by category and minimum overspent | `python -m src.main --category Food --min-overspent 5000` | Displays only `Food` transactions with `overspent >= 5000` (3 items) and updates category summary. | Printed 3 matching `Food` items (*Korean BBQ buffet*, *Fried chicken dinner*, *Sushi set dinner*) and updated Excel export. | `@vitendz196` | 2026-12-03 | PASS |
+| MT-03 | Empty filter result handling | `python -m src.main --category NonExistent` | Exits cleanly without traceback and prints a message indicating no matching records. | Printed green status message: `No over-budget expenses found matching the criteria!` | `@yugesh153` | 2026-12-03 | PASS |
+| MT-04 | Custom output file path | `python -m src.main --output custom_report.xlsx` | Saves the multi-sheet Excel report to `custom_report.xlsx`. | Created `custom_report.xlsx` in project root with valid formatting and columns. | `@NguyenQuocKhai0505` | 2026-12-03 | PASS |
+| MT-05 | Automated unit tests | `python -m pytest` | All 3 unit tests in `tests/test_process.py` pass without errors. | Terminal output: `3 passed in 0.67s`. | `@pasang143-90` | 2026-12-03 | PASS |
