@@ -1,19 +1,5 @@
 # Project Plan
 
-Required deliverable, written in Chapter 11 and updated as things change.
-Keep it to this one page.
-
-In Chapter 11, copy your team's `[Team plan]` issue (in `practice-pr`) into
-this file:
-
-| `[Team plan]` issue | This file |
-|---|---|
-| Topic | 1. The tool - One sentence |
-| Track | 1. The tool - Track |
-| Input / Process / Output | 2. Scope |
-| Libraries (whitelist only) | 3. Open source we plan to use |
-| Roles | 4. Team and roles |
-
 ## 1. The tool
 
 - **Name**: Server Warning Filter CLI
@@ -43,7 +29,7 @@ this file:
 ## 5. Schedule
 
 | Chapter | What we finish |
-|---|---|
+| --- | --- |
 | 11 | Repository set up, plan written, 3 issues opened, first feature branch |
 | 12 | Core feature works end to end (the two blanks are filled) |
 | 13 | Peer review, error handling, documentation complete, tests pass |
@@ -52,5 +38,6 @@ this file:
 ## 6. Risks
 
 | What could go wrong | What we will do about it |
-|---|---|
-| \<e.g. our input file has empty cells or extra columns\> | \<e.g. shrink to one column and validate it\> |
+| --- | --- |
+| Input CSV file has missing values or non-numeric amounts | Drop rows with empty cells and validate numeric columns before filtering |
+| Teammates edit the same file on different branches | Assign each member a separate file (`data/`, `src/process.py`, `src/main.py`, `README.md`) |
