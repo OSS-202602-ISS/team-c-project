@@ -1,35 +1,19 @@
 # Project Plan
 
-Required deliverable, written in Chapter 11 and updated as things change.
-Keep it to this one page.
-
-In Chapter 11, copy your team's `[Team plan]` issue (in `practice-pr`) into
-this file:
-
-| `[Team plan]` issue | This file |
-|---|---|
-| Topic | 1. The tool - One sentence |
-| Track | 1. The tool - Track |
-| Input / Process / Output | 2. Scope |
-| Libraries (whitelist only) | 3. Open source we plan to use |
-| Roles | 4. Team and roles |
-
 ## 1. The tool
 
-- **Name**: \<project name\>
-- **One sentence**: \<what it does, for whom\>
-- **Category**: design / development / management / operations automation / data processing / security
-- **Track**: A only / A + B (keep one)
-  - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
-  - B = challenge, optional: Track A plus one extension of your own tool
+- **Name**: Student Expense Analyzer
+- **One sentence**: A command-line tool for university students to read their monthly expense records from a CSV file, filter over-budget purchases, and display a summary table.
+- **Category**: data processing
+- **Track**: A only
 
 ## 2. Scope - input, one processing step, output
 
 | | Our project |
 |---|---|
-| **Input** | \<file, values, or API response - be specific\> |
-| **Processing step** | \<the one decision or calculation the tool makes\> |
-| **Output** | \<terminal table / Excel file / log file - what the user sees\> |
+| **Input** | `data/expenses.csv` (columns: `date`, `category`, `item`, `amount`, `budget_limit`) |
+| **Processing step** | Keep rows where `amount > budget_limit` and calculate total overspending per category |
+| **Output** | A formatted summary table on the terminal and `over_budget.xlsx` |
 
 **Definition of done**: one run command, one input, one output result.
 Anything beyond that is track B, not the baseline.
@@ -38,24 +22,18 @@ Anything beyond that is track B, not the baseline.
 
 | Library | Why we need it | On the whitelist? |
 |---|---|---|
-| \<library\> | \<reason\> | yes / ask instructor |
-
-One row for each library. For example: `| pandas | reads servers.csv | yes |`
-
-Libraries not covered in class have a recipe card - read it before you add one.
+| pandas | reads `expenses.csv`, filters over-budget rows, and writes `over_budget.xlsx` | yes |
+| rich | prints a formatted summary table to the terminal | yes |
+| openpyxl | enables Excel `.xlsx` file export with pandas | yes |
 
 ## 4. Team and roles
 
-Write GitHub usernames (for example @gildong-hong). In a team of two or three,
-one person can take two roles. Roles can rotate later. If roles change, update
-this table.
-
 | Role | Who |
 |---|---|
-| PM | |
-| Developer | |
-| Documentation | |
-| Reviewer | |
+| PM | @NguyenQuocKhai0505 |
+| Developer | @vitendz196 |
+| Documentation | @pasang143-90 |
+| Reviewer | @yugesh153 |
 
 ## 5. Schedule
 
@@ -70,4 +48,5 @@ this table.
 
 | What could go wrong | What we will do about it |
 |---|---|
-| \<e.g. our input file has empty cells or extra columns\> | \<e.g. shrink to one column and validate it\> |
+| Input CSV file has missing values or non-numeric amounts | Drop rows with empty cells and validate numeric columns before filtering |
+| Teammates edit the same file on different branches | Assign each member a separate file (`data/`, `src/process.py`, `src/main.py`, `README.md`) |
