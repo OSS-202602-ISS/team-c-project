@@ -16,46 +16,29 @@ this file:
 
 ## 1. The tool
 
-- **Name**: \<project name\>
-- **One sentence**: \<what it does, for whom\>
-- **Category**: design / development / management / operations automation / data processing / security
-- **Track**: A only / A + B (keep one)
-  - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
-  - B = challenge, optional: Track A plus one extension of your own tool
+- **Name**: Server Warning Filter CLI
+- **One sentence**: Reads a CSV file, filters records matching a condition, and prints a formatted summary table in the terminal for a system administrator.
+- **Category**: data processing
+- **Track**: A only
 
 ## 2. Scope - input, one processing step, output
 
-| | Our project |
-|---|---|
-| **Input** | \<file, values, or API response - be specific\> |
-| **Processing step** | \<the one decision or calculation the tool makes\> |
-| **Output** | \<terminal table / Excel file / log file - what the user sees\> |
-
-**Definition of done**: one run command, one input, one output result.
-Anything beyond that is track B, not the baseline.
+| **Input** | data/servers.csv (name, cpu, status) |
+| **Processing step** | filter records with status warn and compute summary statistics |
+| **Output** | formatted summary table in the terminal and summary report file |
 
 ## 3. Open source we plan to use
 
-| Library | Why we need it | On the whitelist? |
-|---|---|---|
-| \<library\> | \<reason\> | yes / ask instructor |
-
-One row for each library. For example: `| pandas | reads servers.csv | yes |`
-
-Libraries not covered in class have a recipe card - read it before you add one.
+| pandas | reads and filters CSV data | yes |
+| rich | prints formatted tables in the terminal | yes |
+| pytest | runs unit tests for processing functions | yes |
 
 ## 4. Team and roles
 
-Write GitHub usernames (for example @gildong-hong). In a team of two or three,
-one person can take two roles. Roles can rotate later. If roles change, update
-this table.
-
-| Role | Who |
-|---|---|
-| PM | |
-| Developer | |
-| Documentation | |
-| Reviewer | |
+| PM | @yugesh153 |
+| Developer | @NguyenQuocKhai0505 |
+| Documentation | @pasang143-90 |
+| Reviewer | @vitendz196 |
 
 ## 5. Schedule
 
