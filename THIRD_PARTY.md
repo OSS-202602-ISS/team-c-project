@@ -1,19 +1,14 @@
 # Third-Party Open Source Used
 
 Required deliverable. List **every** library your tool depends on, with the
-license it is distributed under and what you use it for. The rows below cover
-what the template itself imports - add, remove and edit as your project changes.
+license it is distributed under and what you use it for.
 
 | Library | Version | License | What we use it for |
 |---|---|---|---|
-| pandas | 3.0.5 | BSD-3-Clause | Reading the input CSV into records |
-| PyYAML | 6.0.3 | MIT | Reading `config.yaml` |
-| rich | 15.0.0 | MIT | Printing the result table in the terminal |
-| openpyxl | 3.1.5 | MIT | Writing the Excel output file (through pandas) |
-| loguru | 0.7.3 | MIT | Logging what the tool did |
-| python-dotenv | 1.2.3 | BSD-3-Clause | Keeping secrets out of the code |
-| pytest | 9.1.1 | MIT | Automated tests |
-| \<add yours\> | | | |
+| pandas | 3.0.5 | BSD-3-Clause | Reading `data/expenses.csv`, filtering over-budget rows, and aggregating category totals |
+| rich | 15.0.0 | MIT | Printing formatted over-budget and category summary tables in the terminal |
+| openpyxl | 3.1.5 | MIT | Exporting multi-sheet Excel reports (`over_budget.xlsx`) via pandas |
+| pytest | 9.2.0 | MIT | Automated unit tests in `tests/test_process.py` |
 
 ## What each license asks of you
 

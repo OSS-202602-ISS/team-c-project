@@ -8,8 +8,10 @@ Add one row per meaningful use. Keep it honest and short.
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
-| 2026-MM-DD | \<name\> | \<ChatGPT / Gemini / Copilot / course assistant\> | "Explain this pandas KeyError" | Understood the cause, renamed the column myself |
-| | | | | |
+| 2026-12-03 | `@NguyenQuocKhai0505` | Gemini | "Structure `docs/project-plan.md` and generate 25 realistic student expense rows for `data/expenses.csv`" | Reviewed column schema (`date, category, item, amount, budget_limit`), verified over-budget ratios, and merged via PR |
+| 2026-12-03 | `@vitendz196` | Gemini | "Implement pandas filtering by category and minimum overspent amount, plus category aggregation in `src/process.py`" | Reviewed numeric coercion and sorting logic line by line, tested locally via CLI, and merged via PR |
+| 2026-12-03 | `@yugesh153` | Gemini | "Connect `argparse` CLI flags, `rich` terminal tables, and `openpyxl` multi-sheet Excel export in `src/main.py`" | Verified CLI flag behavior (`--category`, `--min-overspent`) and inspected generated `.xlsx` sheets locally |
+| 2026-12-03 | `@pasang143-90` | Gemini | "Fix pytest `ImportError` to match updated `src.process` functions and format `README.md` / `THIRD_PARTY.md`" | Updated `tests/test_process.py` with `tmp_path` fixtures, verified `3 passed` via `python -m pytest`, and updated docs |
 
 ## The rule you are graded on
 
