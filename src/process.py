@@ -1,5 +1,7 @@
 import pandas as pd
 
+REQUIRED_COLUMNS = ["date", "category", "item", "amount", "budget_limit"]
+
 
 def filter_over_budget(
     csv_path: str = "data/expenses.csv",
@@ -7,7 +9,14 @@ def filter_over_budget(
     min_overspent: float = 0,
 ) -> pd.DataFrame:
     """Read expenses CSV and filter over-budget rows by optional criteria."""
-    df = pd.read_csv(csv_path).dropna()
+    df = pd.read_csv(csv_path)
+
+    # Stop early with a clear message instead of a KeyError further down
+    missing = [col for col in REQUIRED_COLUMNS if col not in df.columns]
+    if missing:
+        raise ValueError(f"Missing required column(s): {', '.join(missing)}")
+
+    df = df.dropna()
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
     df["budget_limit"] = pd.to_numeric(df["budget_limit"], errors="coerce")
     df = df.dropna(subset=["amount", "budget_limit"])

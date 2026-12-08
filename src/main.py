@@ -1,4 +1,6 @@
 import argparse
+import sys
+
 import pandas as pd
 from rich.console import Console
 from rich.table import Table
@@ -26,11 +28,21 @@ def main() -> None:
     args = parser.parse_args()
 
     console = Console()
-    over_budget_df = filter_over_budget(
-        csv_path=args.input,
-        category=args.category,
-        min_overspent=args.min_overspent,
-    )
+    try:
+        over_budget_df = filter_over_budget(
+            csv_path=args.input,
+            category=args.category,
+            min_overspent=args.min_overspent,
+        )
+    except FileNotFoundError:
+        console.print(f"[bold red]Error:[/bold red] input file not found: {args.input}")
+        sys.exit(1)
+    except pd.errors.EmptyDataError:
+        console.print(f"[bold red]Error:[/bold red] input file is empty: {args.input}")
+        sys.exit(1)
+    except ValueError as err:
+        console.print(f"[bold red]Error:[/bold red] {args.input}: {err}")
+        sys.exit(1)
 
     if over_budget_df.empty:
         console.print("[green]No over-budget expenses found matching the criteria![/green]")
