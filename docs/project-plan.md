@@ -5,7 +5,7 @@
 - **Name**: Student Expense Analyzer
 - **One sentence**: A command-line tool for university students to read their monthly expense records from a CSV file, filter over-budget purchases, and display a summary table.
 - **Category**: data processing
-- **Track**: A only
+- **Track**: A + B
 
 ## 2. Scope - input, one processing step, output
 

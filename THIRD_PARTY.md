@@ -5,7 +5,7 @@ license it is distributed under and what you use it for.
 
 | Library | Version | License | What we use it for |
 |---|---|---|---|
-| pandas | 3.0.5 | BSD-3-Clause | Reading `data/expenses.csv`, filtering over-budget rows, and aggregating category totals |
+| pandas | 3.1.2 | BSD-3-Clause | Reading `data/expenses.csv`, filtering over-budget rows, and aggregating category totals |
 | rich | 15.0.0 | MIT | Printing formatted over-budget and category summary tables in the terminal |
 | openpyxl | 3.1.5 | MIT | Exporting multi-sheet Excel reports (`over_budget.xlsx`) via pandas |
 | pytest | 9.2.0 | MIT | Automated unit tests in `tests/test_process.py` |
