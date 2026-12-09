@@ -1,11 +1,34 @@
-# Manual Test Table
+# Execution Results / Manual Test Table
 
-Manual test cases executed to verify the CLI behavior, filtering criteria, Excel export, and automated test suite of **Student Expense Analyzer (`team-c-project`)**.
+Required deliverable. It answers one question for the grader: **does it run, and
+how do you know?** One row per case we actually ran.
 
-| Test ID | Feature / Scenario | Command Run | Expected Result | Actual Result | Tester | Date | Status |
-|---|---|---|---|---|---|---|---|
-| MT-01 | Default CLI run on sample CSV | `python -m src.main` | Reads `data/expenses.csv`, prints 15 over-budget rows and category summary tables in Rich format, and exports `over_budget.xlsx`. | Displayed both formatted Rich tables in terminal and created `over_budget.xlsx` with `Over_Budget_Items` and `Category_Summary` sheets. | `@yugesh153` | 2026-12-03 | PASS |
-| MT-02 | Filter by category and minimum overspent | `python -m src.main --category Food --min-overspent 5000` | Displays only `Food` transactions with `overspent >= 5000` (3 items) and updates category summary. | Printed 3 matching `Food` items (*Korean BBQ buffet*, *Fried chicken dinner*, *Sushi set dinner*) and updated Excel export. | `@vitendz196` | 2026-12-03 | PASS |
-| MT-03 | Empty filter result handling | `python -m src.main --category NonExistent` | Exits cleanly without traceback and prints a message indicating no matching records. | Printed green status message: `No over-budget expenses found matching the criteria!` | `@yugesh153` | 2026-12-03 | PASS |
-| MT-04 | Custom output file path | `python -m src.main --output custom_report.xlsx` | Saves the multi-sheet Excel report to `custom_report.xlsx`. | Created `custom_report.xlsx` in project root with valid formatting and columns. | `@NguyenQuocKhai0505` | 2026-12-03 | PASS |
-| MT-05 | Automated unit tests | `python -m pytest` | All 3 unit tests in `tests/test_process.py` pass without errors. | Terminal output: `3 passed in 0.67s`. | `@pasang143-90` | 2026-12-03 | PASS |
+## How to run
+
+```bash
+python -m src.main --input data/expenses.csv --config config.yaml
+python -m pytest
+```
+
+## Manual test table
+
+| # | Case | Command / input | Expected | What actually happened | Pass? |
+|---|---|---|---|---|---|
+| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | Table "Over-Budget Expenses" with 15 rows, then `15 record(s) kept - average 13533.3, highest Concert Ticket` | ☑ |
+| 2 | Empty input file | `--input data/empty.csv` (0-byte file) | Clear message, no crash | Crash with traceback: `pandas.errors.EmptyDataError: No columns to parse from file` (exit code 1) | ☐ |
+| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Crash with traceback: `FileNotFoundError: [Errno 2] No such file or directory: 'data/nope.csv'` (exit code 1). The file name is shown, but not as a clean message | ☐ |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Still 15 rows: the smallest overspend in our data is 1000 won, so 999 keeps everything. No crash | ☐ |
+| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | `Saved output/results.xlsx`; file opens, 15 rows, 7 columns | ☑ |
+| 6 | Threshold above every score | `min_score: 99999` in config | Empty table, count 0, no crash | Empty table, `0 record(s) kept - average 0.0, highest n/a`, exit code 0 | ☑ |
+
+## Automated tests
+
+```
+3 passed in 0.02s
+```
+
+## Known limitations
+
+- An empty or missing input file stops the tool with a Python traceback instead of a short message.
+- `score` in `data/expenses.csv` is computed by hand (`amount - budget_limit`); if `amount` or `budget_limit` changes, `score` must be updated too.
+- Only reads UTF-8 CSV files.
